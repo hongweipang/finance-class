@@ -7,11 +7,12 @@ function ic(id,s=18){return `<svg class="ic" width="${s}" height="${s}" viewBox=
 function esc(t){return String(t??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 const btn=(a,label,cls='',x='',att='')=>`<button type="button" class="${cls}" data-a="${a}" data-x="${esc(x)}" ${att}>${label}</button>`,pad=n=>String(n).padStart(2,'0'),id=i=>pad(i<18?i+1:i-17),labTitle=i=>i<18?'第'+id(i)+'讲':'拓展'+id(i);
 const cue=['gsort -spend id','count if !missing(reported)','tabstat inc shock, statistics(n mean p50 min max)','tabstat spend, by(high) stat(n mean p50 sd)','pwcorr spend inc n, obs','regress spend inc','regress spend inc n','gen byte common=e(sample)','lincom 10000*inc, level(95)','regress spend inc n if chosen, vce(robust)','tab hi held, row','tab refused innov, row','gen tm=monthly(date,"YM")','correlate m0_yoy m2_yoy','estimates table one15 two15, b(%9.4f) se(%9.4f) stats(N r2)','assert abs(_b[inc]*10000-calcB)<.0001','regress spend inc n if mid, vce(robust)','xtile band=inc, nq(10)','margins, dydx(high)','regress m2_yoy prev if train','gen double bp=100*D.shibor_1W','gen double share=100*hhdep/dep'];
-const key='f36_class_4'+D.teacher+':'+location.pathname,empty=()=>({wk:0,answers:{},notes:{},stars:[],seen:{},lab:{},misses:{},solved:{},page:0}),state=empty();let saved=true;
+const key='f36_class_4'+D.teacher+':'+location.pathname,empty=()=>({research:{},wk:0,answers:{},notes:{},stars:[],seen:{},lab:{},misses:{},solved:{},page:0}),state=empty();let saved=true;
 function validated(t,old=false){
  const n=empty();
  if(!t||!Number.isInteger(t.wk)||!L[t.wk]||!Number.isInteger(t.page)||t.page<0||t.page>7||!Array.isArray(t.stars))throw Error('record');
  for(let r=0;r<44;r++)if(t.solved?.[r]===1)n.solved[r]=1;
+ if(t.research&&typeof t.research==='object')for(let [k,v] of Object.entries(t.research)){if(/^(?:memo\d{1,2}|(?:yes)?c\d{1,2}_[01]|issue[0-7]|d[0-4]|diagDone|class[0-4N]|revision|proj[0-2]_[0-6]_[0-1]|chosen)$/.test(k)&&typeof v==='string'&&(k!=='chosen'||/^[012]$/.test(v)))n.research[k]=v.slice(0,/^(memo|proj|revision)/.test(k)?6000:30)}
  n.wk=t.wk;n.page=old&&t.page===3?4:t.page;
  for(let i=0;i<L.length;i++){
   if(t.seen?.[i])n.seen[i]=1;
