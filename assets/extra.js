@@ -22,7 +22,7 @@ function puzzle(){
  ${b.hint?'<p class="clue">'+esc(hint)+'</p>':''}${b.show||right&&b.fb?'<div class="sample"><code>'+highlight(cue[w])+'</code>'+btn('snippet',ic('copy',16),'icon','','aria-label="复制原句"')+'</div><small>请结合本讲 DO 中的前置步骤运行。此处只核对讲义写法。</small>':''}
  </section><aside class="panel partner"><strong class="eyetitle">${ic('idea')}同桌追问</strong><h3>${esc(ask)}</h3><p>先用 30 秒把答案讲给同桌。对方追问一句“你是从哪里看出来的？”</p>
  ${btn('speak',solutions.has(w)?'收起参考思路':'说完了，看参考思路','outline')}${solutions.has(w)?'<div class="feedback">'+esc(speak)+'</div>':''}
- </aside></div><div class="footnav">${btn('tab',ic('left')+'回看实验','outline',2)}${btn('tab','进入挑战 '+ic('arrow'),'primary',4)}</div>`
+ </aside></div><div class="footnav">${btn('tab',ic('left')+'双案例','outline',7)}${btn('tab','进入挑战 '+ic('arrow'),'primary',4)}</div>`
 }
 function play(a,v){
  const b=builds[w],t=blocks(w),s=b.selected,n=t.length-1;
@@ -46,7 +46,7 @@ function play(a,v){
 function due(){return Object.keys(state.misses).filter(k=>state.misses[k])}
 function reviewLine(){
  const a=due();
- return `<div class="reviewbar"><span>命令拼图 <b>${Object.keys(state.lab).length} / 22</b></span><span>待重练 <b>${a.length} 题</b></span>${a.length?btn('review','重练错题 '+ic('arrow',15),'outline'):'<small>答错的随堂挑战会收在这里</small>'}</div>`
+ return `<div class="reviewbar">${caseStats()}<span>命令拼图 <b>${Object.keys(state.lab).length} / 22</b></span><span>待重练 <b>${a.length} 题</b></span>${a.length?btn('review','重练错题 '+ic('arrow',15),'outline'):'<small>答错的随堂挑战会收在这里</small>'}</div>`
 }
 function redo(){
  const k=due()[0];if(!k)return;
@@ -79,7 +79,7 @@ function evidence(t,idx){
  if(innerWidth>950)box.closest('.lookup').scrollTop=box.offsetTop-box.closest('.lookup').offsetTop-90
 }
 function goLink(){
- let m=location.hash.match(/^#lecture-(\d{2})-([1-5])$/);
+ let m=location.hash.match(/^#lecture-(\d{2})-([1-8])$/);
  if(m&&+m[1]>=1&&+m[1]<=22){visit(+m[1]-1,+m[2]-1);return true}
  return false
 }

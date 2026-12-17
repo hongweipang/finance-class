@@ -1,6 +1,6 @@
 'use strict';
 function showGuide(){
- pop('从课堂演示到 Stata 上机',`<div class="guide"><h3>01　先看问题和图形</h3><p>每讲从一个问题出发。点柱形看具体数值，也能换成表格。先猜一题，再看解释。猜错不扣分。</p><h3>02　读代码，对照结果</h3><p>进入 DO 精读，按小节查看原稿。点击命令可查看用法，切到「Stata 输出」核对实测记录。需要自己运行时，请下载上机包并用 Stata 17 打开。网页内的读数与实验可离线使用。</p><h3>03　改一个条件，再拼一条命令</h3><p>在动手实验中改参数，观察图表和结论。模拟账本由浏览器重算，调查案例用已核对的汇总值。在「命令拼图」点选词块，试着跟同桌解释结果。答错的随堂题可在「学习记录」重练。答对两道挑战就能通关。在学习记录中导出笔记和备份。</p><h3>04　首次上机</h3><p>解压上机包，将 Stata 工作目录设为 Finance36。先保存当前工作，在命令窗口依次输入</p><pre>do "00_上机准备.do"\ndo "第01讲：Stata 入门与家庭账本.do"</pre><p>未放入授权文件时，包内会自动模拟 800 户或 600 家企业。此时在精读中选择「模拟上机」。真实调查结果只用于理解样本，CHFS 2021 不含西藏。分讲文件会替换内存数据与同名输出。</p><div class="row">${btn('pack',ic('download')+'下载上机包','primary')}${btn('how','详细说明','outline')}</div><h3>投屏与快捷键</h3><p>进入投屏模式后可开启课堂计时，左右方向键切换环节，Esc 退出。手机点左上角展开目录。记录保存在当前浏览器，移动网页前请先备份。</p></div>`)
+ pop('从课堂演示到 Stata 上机',`<div class="guide"><h3>01　先猜，再讲，再演示</h3><p>每讲从一个问题出发。点柱形看具体数值，也能换成表格。先猜一题，再看解释。猜错不扣分。点击“课堂安排”查看 90 分钟路线。先听理论讲授，再切换三种图解情境。</p><h3>02　读代码，对照结果</h3><p>进入 DO 精读，按小节查看原稿。点击命令可查看用法，切到「Stata 输出」核对实测记录。需要自己运行时，请下载上机包并用 Stata 17 打开。网页内的读数与实验可离线使用。</p><h3>03　改一个条件，再拼一条命令</h3><p>在动手实验中改参数，观察图表和结论。模拟账本由浏览器重算，调查案例用已核对的汇总值。进入“双案例”，每题先手算，再看提示和推导。按题目单位输入数字。可下载本讲的独立案例 DO，或在文档库下载全部案例。案例通过情况与随堂题分开保存。在「命令拼图」点选词块，试着跟同桌解释结果。答错的随堂题可在「学习记录」重练。答对两道挑战就能通关。在学习记录中导出笔记和备份。</p><h3>04　首次上机</h3><p>解压上机包，将 Stata 工作目录设为 Finance36。先保存当前工作，在命令窗口依次输入</p><pre>do "00_上机准备.do"\ndo "第01讲：Stata 入门与家庭账本.do"</pre><p>未放入授权文件时，包内会自动模拟 800 户或 600 家企业。此时在精读中选择「模拟上机」。真实调查结果只用于理解样本，CHFS 2021 不含西藏。分讲文件会替换内存数据与同名输出。</p><div class="row">${btn('pack',ic('download')+'下载上机包','primary')}${btn('how','详细说明','outline')}</div><h3>投屏与快捷键</h3><p>进入投屏模式后可开启课堂计时，左右方向键切换环节，Esc 退出。手机点左上角展开目录。记录保存在当前浏览器，移动网页前请先备份。</p></div>`)
 }
 function drawRandom(){
  const i=Math.floor(Math.random()*L.length),n=1+Math.floor(Math.random()*2),q=L[i].quiz[n];
@@ -21,13 +21,14 @@ function lineNote(t){
  $$('.tokens button').forEach(el=>el.classList.toggle('active',el.dataset.x===k));
  if(innerWidth<940)toast(k+'　'+bank[k])
 }
-function report(){return ['金融数据分析 · 个人学习报告',new Date().toLocaleDateString('zh-CN'),'主课已通关 '+done()+' / 18讲  拓展 '+(total()-done())+' / 4','命令拼图 '+Object.keys(state.lab).length+' / 22　待重练 '+due().length+' 题','仅记录个人练习，不作为正式考核凭证。','',...L.map((l,i)=>labTitle(i)+' '+l.title+'　'+(passed(i)?'已通关':state.seen[i]?'学习中':'未开始')+'\n'+[1,2].map(j=>'  '+l.quiz[j][0]+'　'+(ok(i,j)?'答对':state.answers[i+'_'+j]===undefined?'未作答':'待复习')).join('\n')+'\n笔记　'+(state.notes[i]||'暂无')+'\n')].join('\n')}
+function report(){return ['金融数据分析 · 个人学习报告',new Date().toLocaleDateString('zh-CN'),'主课已通关 '+done()+' / 18讲  拓展 '+(total()-done())+' / 4','命令拼图 '+Object.keys(state.lab).length+' / 22　待重练 '+due().length+' 题','案例计算 '+Object.keys(state.solved).length+' / 44','仅记录个人练习，不作为正式考核凭证。','',...L.map((l,i)=>labTitle(i)+' '+l.title+'　'+(passed(i)?'已通关':state.seen[i]?'学习中':'未开始')+'\n'+[1,2].map(j=>'  '+l.quiz[j][0]+'　'+(ok(i,j)?'答对':state.answers[i+'_'+j]===undefined?'未作答':'待复习')).join('\n')+'\n'+D.cases.slice(i*2,i*2+2).map((c,j)=>'  '+c.title+'　'+(state.solved[i*2+j]?'已算对':'待练习')).join('\n')+'\n笔记　'+(state.notes[i]||'暂无')+'\n')].join('\n')}
 document.addEventListener('click',e=>{
  const line=e.target.closest('.ln');
  if(line){$$('.ln.selected').forEach(n=>n.classList.remove('selected'));line.classList.add('selected');lineNote(line.querySelector('code').textContent);evidence(line.querySelector('code').textContent,+line.dataset.row);return}
  const el=e.target.closest('[data-a]');if(!el)return;
  let {a,x}=el.dataset,v=Number(x),l=current();
  switch(a){
+ case 'timeline':case 'jumpStep':case 'period':case 'theoryAnswer':case 'board':case 'caseSelect':case 'caseCheck':case 'caseClear':case 'fold':case 'caseDo':case 'caseAll':case 'caseCode':case 'copyCase':case 'unfinished':caseEvents(a,x,v);break;
  case 'piece':case 'drop':case 'undo':case 'check':case 'clue':case 'again':case 'sample':case 'speak':play(a,v);break;
  case 'url':copy(location.href,'已复制本环节网址');break;
  case 'review':redo();break;
@@ -91,14 +92,14 @@ $('#file').onchange=async e=>{
  if(f.size>1e6)throw 1;let obj=JSON.parse(await f.text());if(!['finance36_v4','finance36_v3'].includes(obj.course))throw 1;
  const n=validated(obj.state,obj.course==='finance36_v3');
  if(!confirm('将用备份中的学习记录和笔记替换本机记录，继续吗？'))return;
- Object.assign(state,n);for(const k of Object.keys(builds))delete builds[k];solutions.clear();visit(n.wk,n.page);toast('进度已导入')
+ Object.assign(state,n);for(const ob of [feedback,typed,showWork,caseCursor,boardChoice,theoryOpen])for(const k of Object.keys(ob))delete ob[k];for(const k of Object.keys(builds))delete builds[k];solutions.clear();visit(n.wk,n.page);toast('进度已导入')
  }catch{toast('无法读取，请选择本课堂导出的 JSON 备份。')}
 };
 document.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&e.target.matches('.ln'))e.target.click();
  if($('#dialog').open||e.target.matches('textarea,input'))return;
  if(e.key==='Escape'){if(stage){exitStage();render()}document.body.classList.remove('menuopen')}
- if(stage&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();let n=tab+(e.key==='ArrowRight'?1:-1);if(n>=0&&n<tasks.length)moveTab(n)}
+ if(stage&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();let n=route.indexOf(tab)+(e.key==='ArrowRight'?1:-1);if(n>=0&&n<route.length)moveTab(route[n])}
 });
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&stage){stage=false;shade=false;render()}});
 function tooltip(e){
