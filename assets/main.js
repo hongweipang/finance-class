@@ -30,7 +30,7 @@ document.addEventListener('click',e=>{
  switch(a){
  case 'timeline':case 'jumpStep':case 'period':case 'theoryAnswer':case 'board':case 'caseSelect':case 'caseCheck':case 'caseClear':case 'fold':case 'caseDo':case 'caseAll':case 'caseCode':case 'copyCase':case 'unfinished':caseEvents(a,x,v);break;
  case 'piece':case 'drop':case 'undo':case 'check':case 'clue':case 'again':case 'sample':case 'speak':play(a,v);break;
- case 'url':copy(location.href,'已复制本环节网址');break;
+ case 'url':copy(location.href,'已复制本环节网址','自动复制未成功，请从地址栏复制本环节网址。');break;
  case 'review':redo();break;
  case 'shade':shade=!shade;render(false);break;
  case 'revealOutput':pop('对应命令与输出','<pre class="log">'+esc($('.ln.selected code').textContent+'\n'+$('#evidence pre').textContent)+'</pre>',true);break;
@@ -131,7 +131,7 @@ render=function(scroll=true){
  oldRender(scroll)
  let mount=mode==='home'?$('.lessonmap'):$('#main');if(!mount)return
  const m=ms[w]
- const strip=`<section class="rx-banner"><div class="rx-symbol">${ic('book',21)}</div><div><small>论文写作版　·　${mode==='home'?'讲义 '+m.page+' 页':'已核对 '+completed()+' / 44 题'}</small><strong>${mode==='home'?m.title:'讲义练习与项目草稿'}</strong></div><div class="rx-actions">${w===0&&mode==='home'?B('open','开课诊断',1):''}<a class="book-link" href="./paper.html">教材论文工作台</a>${B('open','课堂论文草稿',2)}${B('open','讲义核算 '+ic('arrow',16),0,'on')}</div></section>`
+ const strip=`<section class="rx-banner"><div class="rx-symbol">${ic('book',21)}</div><div><small>论文写作版　·　${mode==='home'?'讲义 '+m.page+' 页':'讲义核算已核对 '+completed()+' / 44 题'}</small><strong>${mode==='home'?m.title:'讲义练习与项目草稿'}</strong></div><div class="rx-actions">${w===0&&mode==='home'?B('open','开课诊断',1):''}<a class="book-link" href="./paper.html">教材论文工作台</a>${B('open','课堂论文草稿',2)}${B('open','讲义核算 '+ic('arrow',16),0,'on')}</div></section>`
  if(mode==='home'&&((tab!==0&&tab!==4)||stage))mount.insertAdjacentHTML('beforeend',B('open','讲义与论文',0,'on compact'))
  else mount.insertAdjacentHTML(mode==='home'?'afterend':'afterbegin',strip)
 }

@@ -82,7 +82,7 @@ function caseEvents(a,x,v){
  case 'unfinished':{const j=D.cases.findIndex((_,r)=>!state.solved[r]);if(j>=0){caseCursor[Math.floor(j/2)]=j%2;visit(Math.floor(j/2),7)}break}
  }
 }
-function caseStats(){const n=Object.keys(state.solved).length;return '<span>案例计算 <b>'+n+' / 44</b></span>'+(n<44?btn('unfinished','继续案例','outline'):'<small>全部案例已答对</small>')}
+function caseStats(){const n=Object.keys(state.solved).length;return '<span>双案例计算 <b>'+n+' / 44</b></span>'+(n<44?btn('unfinished','继续案例','outline'):'<small>全部案例已答对</small>')}
 document.addEventListener('input',e=>{if(e.target.id==='caseValue'){const i=caseNo();typed[i]=e.target.value;delete feedback[i];$('#result').textContent=''}});
 document.addEventListener('keydown',e=>{if(e.target.id==='caseValue'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();caseCheck()}});
 
