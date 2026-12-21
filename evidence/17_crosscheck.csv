@@ -1,0 +1,14 @@
+name,value
+members,79850
+households,26804
+opened_valid,26751
+opened_yes,1683
+opened_missing,53
+auto_estimate,2044.062585696487
+auto_se,389.7465339710425
+auto_lb,1267.11706999247
+auto_ub,2821.008101400505
+auto_normal_eq,-1.25471188994e-10
+auto_ss_gap,5.96046447754e-08
+auto_full,3464.705829621017
+auto_fwl,3464.705829621018

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- This is a Stata 17.0 generated SVG file (http://www.stata.com) -->
+
+<svg version="1.1" width="5.500in" height="4.000in" viewBox="0 0 3960 2880" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<desc>Stata Graph - Graph</desc>
+	<rect x="0" y="0" width="3960" height="2880" style="fill:#EAF2F3;stroke:none"/>
+	<rect x="0.00" y="0.00" width="3959.88" height="2880.00" style="fill:#EAF2F3"/>
+	<rect x="2.88" y="2.88" width="3954.12" height="2874.24" style="fill:none;stroke:#EAF2F3;stroke-width:5.76"/>
+	<rect x="390.80" y="100.86" width="3468.22" height="2132.77" style="fill:#FFFFFF"/>
+	<rect x="393.68" y="103.74" width="3462.46" height="2127.01" style="fill:none;stroke:#FFFFFF;stroke-width:5.76"/>
+	<line x1="390.80" y1="2102.08" x2="3859.02" y2="2102.08" style="stroke:#EAF2F3;stroke-width:8.64"/>
+	<line x1="390.80" y1="1714.49" x2="3859.02" y2="1714.49" style="stroke:#EAF2F3;stroke-width:8.64"/>
+	<line x1="390.80" y1="1326.89" x2="3859.02" y2="1326.89" style="stroke:#EAF2F3;stroke-width:8.64"/>
+	<line x1="390.80" y1="939.29" x2="3859.02" y2="939.29" style="stroke:#EAF2F3;stroke-width:8.64"/>
+	<line x1="390.80" y1="551.69" x2="3859.02" y2="551.69" style="stroke:#EAF2F3;stroke-width:8.64"/>
+	<line x1="390.80" y1="164.22" x2="3859.02" y2="164.22" style="stroke:#EAF2F3;stroke-width:8.64"/>
+	<line x1="1916.02" y1="2233.63" x2="1916.02" y2="100.86" style="stroke:#C10534;stroke-width:8.64"/>
+	<path d=" M871.82 2129.43 L1289.47 2143.17 L1707.13 2064.46 L2124.91 2093.05 L2542.57 2170.40 L2960.22 2111.74 L3378.00 2168.91" stroke-linejoin="round" style="fill:none;stroke:#1A476F;stroke-width:8.64"/>
+	<circle cx="871.82" cy="2129.43" r="26.35" style="fill:#1A476F"/>
+	<circle cx="871.82" cy="2129.43" r="22.03" style="fill:none;stroke:#1A476F;stroke-width:8.64"/>
+	<circle cx="1289.47" cy="2143.17" r="26.35" style="fill:#1A476F"/>
+	<circle cx="1289.47" cy="2143.17" r="22.03" style="fill:none;stroke:#1A476F;stroke-width:8.64"/>
+	<circle cx="1707.13" cy="2064.46" r="26.35" style="fill:#1A476F"/>
+	<circle cx="1707.13" cy="2064.46" r="22.03" style="fill:none;stroke:#1A476F;stroke-width:8.64"/>
+	<circle cx="2124.91" cy="2093.05" r="26.35" style="fill:#1A476F"/>
+	<circle cx="2124.91" cy="2093.05" r="22.03" style="fill:none;stroke:#1A476F;stroke-width:8.64"/>
+	<circle cx="2542.57" cy="2170.40" r="26.35" style="fill:#1A476F"/>
+	<circle cx="2542.57" cy="2170.40" r="22.03" style="fill:none;stroke:#1A476F;stroke-width:8.64"/>
+	<circle cx="2960.22" cy="2111.74" r="26.35" style="fill:#1A476F"/>
+	<circle cx="2960.22" cy="2111.74" r="22.03" style="fill:none;stroke:#1A476F;stroke-width:8.64"/>
+	<circle cx="3378.00" cy="2168.91" r="26.35" style="fill:#1A476F"/>
+	<circle cx="3378.00" cy="2168.91" r="22.03" style="fill:none;stroke:#1A476F;stroke-width:8.64"/>
+	<path d=" M871.82 1855.44 L1289.47 1881.06 L1707.13 1844.43 L2124.91 278.57 L2542.57 198.50 L2960.22 254.93 L3378.00 209.02" stroke-linejoin="round" style="fill:none;stroke:#90353B;stroke-width:8.64"/>
+	<circle cx="871.82" cy="1855.44" r="26.35" style="fill:#90353B"/>
+	<circle cx="871.82" cy="1855.44" r="22.03" style="fill:none;stroke:#90353B;stroke-width:8.64"/>
+	<circle cx="1289.47" cy="1881.06" r="26.35" style="fill:#90353B"/>
+	<circle cx="1289.47" cy="1881.06" r="22.03" style="fill:none;stroke:#90353B;stroke-width:8.64"/>
+	<circle cx="1707.13" cy="1844.43" r="26.35" style="fill:#90353B"/>
+	<circle cx="1707.13" cy="1844.43" r="22.03" style="fill:none;stroke:#90353B;stroke-width:8.64"/>
+	<circle cx="2124.91" cy="278.57" r="26.35" style="fill:#90353B"/>
+	<circle cx="2124.91" cy="278.57" r="22.03" style="fill:none;stroke:#90353B;stroke-width:8.64"/>
+	<circle cx="2542.57" cy="198.50" r="26.35" style="fill:#90353B"/>
+	<circle cx="2542.57" cy="198.50" r="22.03" style="fill:none;stroke:#90353B;stroke-width:8.64"/>
+	<circle cx="2960.22" cy="254.93" r="26.35" style="fill:#90353B"/>
+	<circle cx="2960.22" cy="254.93" r="22.03" style="fill:none;stroke:#90353B;stroke-width:8.64"/>
+	<circle cx="3378.00" cy="209.02" r="26.35" style="fill:#90353B"/>
+	<circle cx="3378.00" cy="209.02" r="22.03" style="fill:none;stroke:#90353B;stroke-width:8.64"/>
+	<line x1="390.80" y1="2233.63" x2="390.80" y2="100.86" style="stroke:#000000;stroke-width:5.76"/>
+	<line x1="390.80" y1="2102.08" x2="350.83" y2="2102.08" style="stroke:#000000;stroke-width:5.76"/>
+	<text x="300.72" y="2102.08" style="font-family:'Helvetica';font-size:99.99px;fill:#000000" transform="rotate(-90 300.72,2102.08)" text-anchor="middle">3.4</text>
+	<line x1="390.80" y1="1714.49" x2="350.83" y2="1714.49" style="stroke:#000000;stroke-width:5.76"/>
+	<text x="300.72" y="1714.49" style="font-family:'Helvetica';font-size:99.99px;fill:#000000" transform="rotate(-90 300.72,1714.49)" text-anchor="middle">3.6</text>
+	<line x1="390.80" y1="1326.89" x2="350.83" y2="1326.89" style="stroke:#000000;stroke-width:5.76"/>
+	<text x="300.72" y="1326.89" style="font-family:'Helvetica';font-size:99.99px;fill:#000000" transform="rotate(-90 300.72,1326.89)" text-anchor="middle">3.8</text>
+	<line x1="390.80" y1="939.29" x2="350.83" y2="939.29" style="stroke:#000000;stroke-width:5.76"/>
+	<text x="300.72" y="939.29" style="font-family:'Helvetica';font-size:99.99px;fill:#000000" transform="rotate(-90 300.72,939.29)" text-anchor="middle">4</text>
+	<line x1="390.80" y1="551.69" x2="350.83" y2="551.69" style="stroke:#000000;stroke-width:5.76"/>
+	<text x="300.72" y="551.69" style="font-family:'Helvetica';font-size:99.99px;fill:#000000" transform="rotate(-90 300.72,551.69)" text-anchor="middle">4.2</text>
+	<line x1="390.80" y1="164.22" x2="350.83" y2="164.22" style="stroke:#000000;stroke-width:5.76"/>
+	<text x="300.72" y="164.22" style="font-family:'Helvetica';font-size:99.99px;fill:#000000" transform="rotate(-90 300.72,164.22)" text-anchor="middle">4.4</text>
+	<text x="190.71" y="1167.25" style="font-family:'Helvetica';font-size:99.99px;fill:#000000" transform="rotate(-90 190.71,1167.25)" text-anchor="middle">Mean satisfaction score</text>
+	<line x1="390.80" y1="2233.63" x2="3859.02" y2="2233.63" style="stroke:#000000;stroke-width:5.76"/>
+	<line x1="454.16" y1="2233.63" x2="454.16" y2="2273.73" style="stroke:#000000;stroke-width:5.76"/>
+	<text x="454.16" y="2363.59" style="font-family:'Helvetica';font-size:99.99px;fill:#000000" text-anchor="middle">0</text>
+	<line x1="1289.47" y1="2233.63" x2="1289.47" y2="2273.73" style="stroke:#000000;stroke-width:5.76"/>
+	<text x="1289.47" y="2363.59" style="font-family:'Helvetica';font-size:99.99px;fill:#000000" text-anchor="middle">2</text>
+	<line x1="2124.91" y1="2233.63" x2="2124.91" y2="2273.73" style="stroke:#000000;stroke-width:5.76"/>
+	<text x="2124.91" y="2363.59" style="font-family:'Helvetica';font-size:99.99px;fill:#000000" text-anchor="middle">4</text>
+	<line x1="2960.35" y1="2233.63" x2="2960.35" y2="2273.73" style="stroke:#000000;stroke-width:5.76"/>
+	<text x="2960.35" y="2363.59" style="font-family:'Helvetica';font-size:99.99px;fill:#000000" text-anchor="middle">6</text>
+	<line x1="3795.66" y1="2233.63" x2="3795.66" y2="2273.73" style="stroke:#000000;stroke-width:5.76"/>
+	<text x="3795.66" y="2363.59" style="font-family:'Helvetica';font-size:99.99px;fill:#000000" text-anchor="middle">8</text>
+	<text x="2124.91" y="2473.60" style="font-family:'Helvetica';font-size:99.99px;fill:#000000" text-anchor="middle">Month</text>
+	<rect x="1231.68" y="2558.24" width="1786.46" height="186.37" style="fill:#FFFFFF"/>
+	<rect x="1234.56" y="2561.12" width="1780.70" height="180.61" style="fill:none;stroke:#000000;stroke-width:5.76"/>
+	<line x1="1275.00" y1="2651.43" x2="1649.34" y2="2651.43" style="stroke:#1A476F;stroke-width:8.64"/>
+	<circle cx="1462.11" cy="2651.43" r="26.35" style="fill:#1A476F"/>
+	<circle cx="1462.11" cy="2651.43" r="22.03" style="fill:none;stroke:#1A476F;stroke-width:8.64"/>
+	<line x1="2181.84" y1="2651.43" x2="2556.18" y2="2651.43" style="stroke:#90353B;stroke-width:8.64"/>
+	<circle cx="2368.95" cy="2651.43" r="26.35" style="fill:#90353B"/>
+	<circle cx="2368.95" cy="2651.43" r="22.03" style="fill:none;stroke:#90353B;stroke-width:8.64"/>
+	<text x="1709.36" y="2686.46" style="font-family:'Helvetica';font-size:99.99px;fill:#000000">Control</text>
+	<text x="2616.20" y="2686.46" style="font-family:'Helvetica';font-size:99.99px;fill:#000000">Treated</text>
+</svg>

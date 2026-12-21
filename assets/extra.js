@@ -80,12 +80,20 @@ function evidence(t,idx){
 }
 function goLink(){
  let m=location.hash.match(/^#lecture-(\d{2})-([1-8])$/);
- if(m&&+m[1]>=1&&+m[1]<=22){visit(+m[1]-1,+m[2]-1);return true}
+ const resume=location.hash==='#classroom';
+ const classroom=resume||(m&&+m[1]>=1&&+m[1]<=22);
+ document.body.classList.toggle('portal-mode',!classroom);
+ document.title=classroom?'金融数据分析 · 互动课堂':'金融数据分析 · 教材与互动课堂';
+ if(resume){visit(w,tab);return true}
+ if(classroom){visit(+m[1]-1,+m[2]-1);return true}
+ document.body.classList.remove('menuopen','present','other');
+ if(stage)exitStage();
+ if($('#dialog').open)$('#dialog').close();
  return false
 }
 window.addEventListener('hashchange',goLink);
 function persistLink(){
- if(mode!=='home'||!location.protocol.startsWith('http'))return;
+ if(mode!=='home'||document.body.classList.contains('portal-mode'))return;
  try{history.replaceState(null,'','#lecture-'+pad(w+1)+'-'+(tab+1))}catch{}
 }
 
