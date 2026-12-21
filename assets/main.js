@@ -1,6 +1,6 @@
 'use strict';
 function showGuide(){
- pop('从课堂演示到 Stata 上机',`<div class="guide"><h3>V4.0　讲义与论文工坊</h3><p>从问题导入下的讲义核算进入，或在其他环节点讲义与论文。核算题可替换课堂演示，或课后练习。开课诊断、工作台与审稿各自保存。导入进度前请先备份草稿，网站不收集作业。</p><h3>01　先猜，再讲，再演示</h3><p>每讲从一个问题出发。点柱形看具体数值，也能换成表格。先猜一题，再看解释。猜错不扣分。点击“课堂安排”查看 90 分钟路线。先听理论讲授，再切换三种图解情境。</p><h3>02　读代码，对照结果</h3><p>进入 DO 精读，按小节查看原稿。点击命令可查看用法，切到「Stata 输出」核对实测记录。需要自己运行时，请下载上机包并用 Stata 17 打开。网页内的读数与实验可离线使用。</p><h3>03　改一个条件，再拼一条命令</h3><p>在动手实验中改参数，观察图表和结论。模拟账本由浏览器重算，调查案例用已核对的汇总值。进入“双案例”，每题先手算，再看提示和推导。按题目单位输入数字。可下载本讲的独立案例 DO，或在文档库下载全部案例。案例通过情况与随堂题分开保存。在「命令拼图」点选词块，试着跟同桌解释结果。答错的随堂题可在「学习记录」重练。答对两道挑战就能通关。在学习记录中导出笔记和备份。</p><h3>04　首次上机</h3><p>解压上机包，将 Stata 工作目录设为 Finance36。先保存当前工作，在命令窗口依次输入</p><pre>do "00_上机准备.do"\ndo "第01讲：Stata 入门与家庭账本.do"</pre><p>未放入授权文件时，包内会自动模拟 800 户或 600 家企业。此时在精读中选择「模拟上机」。真实调查结果只用于理解样本，CHFS 2021 不含西藏。宏观练习所需的原始 M2、Shibor 文件由教师按授权提供。分讲文件会替换内存数据与同名输出。</p><div class="row">${btn('pack',ic('download')+'下载上机包','primary')}${btn('how','详细说明','outline')}</div><h3>投屏与快捷键</h3><p>进入投屏模式后可开启课堂计时，左右方向键切换环节，Esc 退出。手机点左上角展开目录。记录保存在当前浏览器，移动网页前请先备份。</p></div>`)
+ pop('从课堂演示到 Stata 上机',`<div class="guide"><h3>随讲练习</h3><p>用“讲义核算”检查本讲数值，用“本讲写作”练习解释结果。核算题可替换课堂演示，或课后练习。开课诊断、课堂项目与审稿各自保存。导入进度前请先备份草稿，网站不收集作业。</p><h3>01　先猜，再讲，再演示</h3><p>每讲从一个问题出发。点柱形看具体数值，也能换成表格。先猜一题，再看解释。猜错不扣分。点击“课堂安排”查看 90 分钟路线。先听理论讲授，再切换三种图解情境。</p><h3>02　读代码，对照结果</h3><p>进入 DO 精读，按小节查看原稿。点击命令可查看用法，切到「Stata 输出」核对实测记录。需要自己运行时，请下载上机包并用 Stata 17 打开。网页内的读数与实验可离线使用。</p><h3>03　改一个条件，再拼一条命令</h3><p>在动手实验中改参数，观察图表和结论。模拟账本由浏览器重算，调查案例用已核对的汇总值。进入“双案例”，每题先手算，再看提示和推导。按题目单位输入数字。可下载本讲的独立案例 DO，或在文档库下载全部案例。案例通过情况与随堂题分开保存。在「命令拼图」点选词块，试着跟同桌解释结果。答错的随堂题可在「学习记录」重练。答对两道挑战就能通关。在学习记录中导出笔记和备份。</p><h3>04　首次上机</h3><p>解压上机包，将 Stata 工作目录设为 Finance36。先保存当前工作，在命令窗口依次输入</p><pre>do "00_上机准备.do"\ndo "第01讲：Stata 入门与家庭账本.do"</pre><p>未放入授权文件时，包内会自动模拟 800 户或 600 家企业。此时在精读中选择「模拟上机」。真实调查结果只用于理解样本，CHFS 2021 不含西藏。宏观练习所需的原始 M2、Shibor 文件由教师按授权提供。分讲文件会替换内存数据与同名输出。</p><div class="row">${btn('pack',ic('download')+'下载上机包','primary')}${btn('how','详细说明','outline')}</div><h3>投屏与快捷键</h3><p>进入投屏模式后可开启课堂计时，左右方向键切换环节，Esc 退出。手机点左上角展开目录。记录保存在当前浏览器，移动网页前请先备份。</p></div>`)
 }
 function drawRandom(){
  const i=Math.floor(Math.random()*L.length),n=1+Math.floor(Math.random()*2),q=L[i].quiz[n];
@@ -124,23 +124,36 @@ row=html=>'<div class="rx-row">'+html+'</div>',
 choice=(act,ls,on)=>row(ls.map((x,i)=>B(act,x,i,i===on?'on':'')).join('')),
 num=(i,j)=>'c'+i+'_'+j,
 completed=()=>ms.reduce((t,m,i)=>t+[0,1].filter(j=>g('yes'+num(i,j))==='1').length,0),
-tabs=['本讲核算','开课诊断','论文工作台','模拟审稿','上机索引',...(D.teacher?['教师评分']:[])];
+tabs=['讲义核算','开课诊断','课堂项目','模拟审稿','上机索引','本讲写作','教师评分'],
+tabOrder=[0,5,1,2,3,4,...(D.teacher?[6]:[])];
 let win=0,side=0,route4=0,sec=0,mark=0,review=0,opened={},sample=1,challenge={},scoring=[];
 const oldRender=render;
 render=function(scroll=true){
  oldRender(scroll)
  let mount=mode==='home'?$('.lessonmap'):$('#main');if(!mount)return
- const m=ms[w]
- const strip=`<section class="rx-banner"><div class="rx-symbol">${ic('book',21)}</div><div><small>论文写作版　·　${mode==='home'?'讲义 '+m.page+' 页':'讲义核算已核对 '+completed()+' / 44 题'}</small><strong>${mode==='home'?m.title:'讲义练习与项目草稿'}</strong></div><div class="rx-actions">${w===0&&mode==='home'?B('open','开课诊断',1):''}<a class="book-link" href="./paper.html">教材论文工作台</a>${B('open','课堂论文草稿',2)}${B('open','讲义核算 '+ic('arrow',16),0,'on')}</div></section>`
- if(mode==='home'&&((tab!==0&&tab!==4)||stage))mount.insertAdjacentHTML('beforeend',B('open','讲义与论文',0,'on compact'))
+ const m=ms[w];
+ const practice=B('open','讲义核算',0)+B('open','本讲写作',5);
+ const strip=`<section class="rx-banner"><div class="rx-symbol">${ic('book',21)}</div><div><small>随讲练习　·　${mode==='home'?'讲义 '+m.page+' 页':'讲义核算已核对 '+completed()+' / 44 题'}</small><strong>${mode==='home'?m.title:'讲义练习与项目草稿'}</strong></div><div class="rx-actions">${w===0&&mode==='home'?B('open','开课诊断',1):''}${mode==='home'?practice:B('open','讲义核算',0)}</div></section>`
+ if(mode==='home'&&((tab!==0&&tab!==4)||stage))mount.insertAdjacentHTML('beforeend',`<div class="rx-actions classroom-writing-actions">${practice}</div>`)
  else mount.insertAdjacentHTML(mode==='home'?'afterend':'afterbegin',strip)
+}
+function lessonWriting(){
+ const [title,prompt,example,chapter,paperSection]=D.writing[w];
+ const guide='./chapter-'+pad(chapter)+'.html';
+ const paperLabel={design:'课程论文 · 研究设计',audit:'课程论文 · 复现与敏感性',defense:'课程论文 · 审稿与答辩'};
+ const paperLink=paperSection?`<a class="rx-btn" href="./paper.html#paper-${paperSection}">${paperLabel[paperSection]}</a>`:'';
+ return `<section class="rx-writing">
+ <h2>${esc(title)}</h2><p>${esc(prompt)}</p>
+ ${field('memo'+w,'本讲写作草稿',5,'根据本讲的样本、图表或 Stata 输出写作。')}
+ <details><summary>参考表述</summary><p>${esc(example)}</p></details>
+ <div class="rx-row"><a class="rx-btn" href="${guide}">阅读教材第${chapter}章</a>${paperLink}</div>
+ </section>`;
 }
 function open4(n,keep=false){
  win=n;const d=$('#dialog'),y=keep?d.scrollTop:0
  const cur=document.activeElement?.dataset?.rx, val=document.activeElement?.dataset?.val
- const content=(win===2?'<p><a class="book-link" href="./paper.html">打开定稿教材的论文工作台</a></p>':'')+
-  [work,diagnose,paper,audit,index4,grade4][win]()
- pop(`<span class="rx-head">${labTitle(w)} <em>／</em> 讲义与论文工坊</span>`,`<div class="rx"><nav>${tabs.map((x,i)=>B('open',x,i,i===win?'on':'')).join('')}</nav>${content}<div class="rx-bottom"><span id="rx-save">${saved?'本机保存 · 学习记录可备份':'暂存本页，请及时导出'}</span>${B('text','导出学习单 TXT')+B('backup','备份进度 JSON')}</div></div>`,true)
+ const content=[work,diagnose,paper,audit,index4,lessonWriting,grade4][win]()
+ pop(`<span class="rx-head">${labTitle(w)} <em>／</em> 随讲练习</span>`,`<div class="rx"><nav>${tabOrder.map(i=>B('open',tabs[i],i,i===win?'on':'')).join('')}</nav>${content}<div class="rx-bottom"><span id="rx-save">${saved?'本机保存 · 学习记录可备份':'暂存本页，请及时导出'}</span>${B('text','导出学习单 TXT')+B('backup','备份进度 JSON')}</div></div>`,true)
  if(keep&&cur&&/^[a-z]+$/i.test(cur)&&/^[\w]*$/.test(val||''))d.querySelector(`[data-rx="${cur}"][data-val="${val}"]`)?.focus({preventScroll:true})
  d.scrollTop=y
 }
@@ -182,7 +195,7 @@ function work(){
  <div id="rx-reply" role="status">${challenge[k]|| (win0?'已核对正确。':'')}</div>
  <details><summary>需要一点提示</summary>${m.hint}${w===7?' 七户简式斜率分别为 0.44262 和 0.60656。':''}</details>
  ${visible?note(q[3]+' ≈ '+q[5].toFixed(q[4])+' '+q[2],done2||opened[num(w,1-side)]?m.answer:'再算另一种情形，比较两次结果。')+B('side','换到另一题',1-side):B('reveal','看这题的算式')}
- </div>${field('memo'+w,m.prompt,3)}${D.teacher?note('课堂追问',m.coach):''}${row(B('open','带到论文工作台',2)+B('open','试做模拟审稿',3))}</div></div>`
+ </div>${field('memo'+w,m.prompt,3)}${D.teacher?note('课堂追问',m.coach):''}${row(B('open','写本讲的结果',5)+B('open','试做模拟审稿',3))}</div></div>`
 }
 function check4(){
  const q=ms[w].qs[side],k=num(w,side),raw=$('#rx-num').value.trim().replace(/[−－]/g,'-').replace(/％/g,'%'),v=raw.replace(q[2]==='%'?/%$/:/$/,'')
@@ -226,7 +239,7 @@ function paper(){
  <div class="rx-grid"><section><h2>${r[1]}</h2><p>${r[2]}</p>${note('先找变量',r[3])}${note('只改变一项',r[4])}
  ${B('jump',r[5],r[6])}
  ${route4===1?firm():route4===2?macro():note('本地研究提醒','如要研究西藏家庭，需要另找覆盖目标人群的数据。可转向拓展 04，研究地区存款结构。')}
- <details><summary>带入本讲写作练习</summary><p style="white-space:pre-wrap">${esc(g('memo'+w)||'请先在本讲核算中写下解释。')}</p>${g('memo'+w)?B('append','追加到本阶段第一栏'):''}</details></section>
+ <details><summary>带入本讲写作练习</summary><p style="white-space:pre-wrap">${esc(g('memo'+w)||'可先在“本讲写作”中写下结果。')}</p>${g('memo'+w)?B('append','追加到本阶段第一栏'):''}</details></section>
  <section class="rx-calc">${choice('phase',steps4.map((x,i)=>id(x[0]-1)+' '+x[1]+(g(pk(route4,i,0)).trim()&&g(pk(route4,i,1)).trim()?' ✓':'')),sec)}
  <h3>第${pad(s[0])}讲　${s[1]}</h3>${field(pk(route4,sec,0),s[2],sec===3||sec===5?10:5,s[3])}${field(pk(route4,sec,1),s[4],4,s[5])}
  <small>两栏填写后标记完成。每栏最多 6 000 字符。请勿写入受限原始记录。导出的文字稿不含图表文件。</small>
@@ -259,7 +272,7 @@ function audit(){
  ${opened.ci?note('Stata 17 独立重跑','paper/01_family.do 中 regress acct i.hi, vce(robust) 后运行 lincom 100*1.hi。差额为 8.98 个百分点，95% 区间约为 8.33 至 9.63 个百分点。'):''}</section>
  <section>${field('revision','把模型三改写成约 120 字的结果段',5,'写明有效样本、收入线、调整条件、差额、区间和一项限制。')}
  ${opened.review?issues.map(([a,b,c],i)=>note((g('issue'+i)?'✓ ':'漏查 · ')+b,c)).join('')+note('供订正后比较','2021 轮开户状态明确的 21 951 户中，在控制人口及城乡类别后，年收入达到 5 万元组的拟合开户概率较低收入组高约 7.46 个百分点（95% 区间 6.80 至 8.11）。该样本关联可能受家庭财富差异影响。'):note('同伴任务','用笔圈出结果段中的每个数字，逐个指出它来自哪一行、哪一列。没有对应证据的词，改成研究问题。')}
- ${row(B('open','回论文工作台',2))}</section></div>`
+ ${row(B('open','回到课堂项目',2))}</section></div>`
 }
 function index4(){
  return `<div class="rx-kicker">从 Finance36 目录开始　／　原包与核算包分开使用</div><h2>选择一条能复算的路径</h2>
@@ -306,7 +319,7 @@ document.addEventListener('click',e=>{
  switch(a){
  case 'open':
  if(!$('#dialog').open){side=0;sec=Math.max(0,steps4.filter(t=>t[0]<=w+1).length-1);if(w>=18)sec=0;route4=+(g('chosen')||(w===11?1:[12,13,19,20,21].includes(w)?2:0))}
- open4(x);if(x===5)points();return
+ open4(x);if(x===6)points();return
  case 'jump':$('#dialog').close();visit(x);side=0;sec=x>=18?0:Math.max(0,steps4.filter(t=>t[0]<=x+1).length-1);if(!g('chosen'))route4=x===11?1:[12,13,19,20,21].includes(x)?2:0;open4(0);return
  case 'side':side=x;break
  case 'reveal':opened[k]=1;break
@@ -330,7 +343,7 @@ document.addEventListener('click',e=>{
  case 'empty':if(!confirm('仅清空当前评分单，继续吗？'))return;scoring=[];break
  default:return
  }
- open4(win,true);if(win===5)points()
+ open4(win,true);if(win===6)points()
 })
 window.resetResearch=()=>{opened={};challenge={};side=0}
 })();
